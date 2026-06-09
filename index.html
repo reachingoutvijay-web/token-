@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Vijay Satya Prakash · The Operator</title>
+<meta name="description" content="Founder's Office Operator & Chief of Staff. I build what founders don't have time to build."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET ──────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+
+/* ── SKY GRADIENT (matched to screenshots) ──────────── */
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:linear-gradient(to bottom,
+    #78B0CC 0%,
+    #9CC4D8 20%,
+    #BDD6E6 40%,
+    #D5E5EE 52%,
+    #ECCF98 60%,
+    #F0C458 67%,
+    #EAA838 74%,
+    #CE9038 80%,
+    #1B3656 84%,
+    #0A1C30 100%
+  );
+}
+
+/* ── OUTER HORIZONTAL SCROLL ────────────────────────── */
+#outer{
+  position:fixed;inset:0;
+  overflow-x:scroll;overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+#outer::-webkit-scrollbar{display:none}
+
+/* ── SCENE LAYERS ───────────────────────────────────── */
+.scene-wrap,.clouds-wrap{
+  position:absolute;top:0;left:0;
+  width:calc(6 * 100vw);height:100%;
+  pointer-events:none;
+}
+.scene-wrap{z-index:1}
+.clouds-wrap{z-index:2;will-change:transform}
+.scene-wrap svg,.clouds-wrap svg{width:100%;height:100%;display:block}
+
+/* ── CONTENT TRACK ──────────────────────────────────── */
+#track{
+  display:flex;flex-direction:row;
+  width:calc(6 * 100vw);height:100%;
+  position:relative;z-index:10;
+}
+.panel{
+  width:100vw;height:100vh;flex-shrink:0;
+  scroll-snap-align:start;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  padding:110px 80px 80px;
+  text-align:center;position:relative;
+}
+
+/* ── SCROLL HINT ────────────────────────────────────── */
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:9px;
+  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(0,0,0,.35);
+  animation:phint 2.5s ease-in-out infinite;
+}
+@keyframes phint{0%,100%{opacity:.3}50%{opacity:.85}}
+
+/* ── NAV ────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 52px;
+}
+.logo{font-family:'Inter',sans-serif;font-size:19px;font-weight:900;color:#0f0f0f;letter-spacing:-.01em;cursor:pointer}
+.nls{display:flex;align-items:center;gap:30px}
+.nls span{font-size:15px;color:#0f0f0f;font-weight:400;cursor:pointer;transition:opacity .2s}
+.nls span:hover{opacity:.5}
+.njoin{
+  font-size:15px;font-weight:500;color:#0f0f0f;
+  padding:9px 24px;border-radius:100px;
+  border:1.5px solid rgba(0,0,0,.35);cursor:pointer;
+  transition:all .22s;background:none;
+}
+.njoin:hover{background:#0f0f0f;color:#fff;border-color:#0f0f0f}
+
+/* ── HEADLINE ───────────────────────────────────────── */
+.display{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(42px,5.5vw,80px);
+  font-weight:700;line-height:1.09;letter-spacing:-.02em;color:#0f0f0f;
+}
+.display em{font-style:italic;font-weight:700}
+.subhead{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(11.5px,1.05vw,14.5px);
+  color:rgba(0,0,0,.46);line-height:1.8;letter-spacing:.03em;
+  max-width:510px;margin-top:18px;
+}
+
+/* ── BUTTONS ────────────────────────────────────────── */
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn-dark{
+  font-family:'Inter',sans-serif;
+  display:inline-flex;align-items:center;padding:15px 42px;
+  border-radius:100px;background:#0f0f0f;color:#fff;
+  font-weight:500;font-size:16px;transition:opacity .2s;cursor:pointer;text-decoration:none;border:none;
+}
+.btn-dark:hover{opacity:.75}
+.btn-ghost{
+  font-family:'Inter',sans-serif;
+  display:inline-flex;align-items:center;padding:15px 42px;
+  border-radius:100px;border:1.5px solid rgba(0,0,0,.28);color:#0f0f0f;
+  background:rgba(255,255,255,.32);font-weight:500;font-size:16px;
+  backdrop-filter:blur(8px);transition:all .22s;cursor:pointer;text-decoration:none;
+}
+.btn-ghost:hover{border-color:#0f0f0f;background:rgba(255,255,255,.6)}
+
+/* ── PILLS ──────────────────────────────────────────── */
+.pill-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:840px;margin-top:28px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;padding:11px 22px;
+  border-radius:100px;background:rgba(255,255,255,.75);
+  backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,.07);
+  font-size:15px;font-weight:500;color:#0f0f0f;
+}
+
+/* ── STATS ──────────────────────────────────────────── */
+.ey{font-size:11.5px;text-transform:uppercase;letter-spacing:.13em;color:rgba(0,0,0,.36);margin-bottom:18px}
+.stat-row{display:flex;gap:52px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.sn{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,66px);font-weight:700;color:#0f0f0f;line-height:1}
+.sl{font-size:13px;color:rgba(0,0,0,.46);margin-top:8px}
+
+/* ── EXPERIENCE ─────────────────────────────────────── */
+.xp-panel{align-items:flex-start;text-align:left;padding-left:clamp(40px,8vw,120px);padding-right:clamp(40px,8vw,120px)}
+.xp-list{width:100%;max-width:780px;margin-top:22px}
+.xi{display:grid;grid-template-columns:190px 1fr;gap:40px;padding:26px 0;border-top:1px solid rgba(0,0,0,.11)}
+.xi:last-child{border-bottom:1px solid rgba(0,0,0,.11)}
+.xm .rl{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:rgba(0,0,0,.36);margin-bottom:7px}
+.xm .dt,.xm .lc{font-size:12.5px;color:rgba(0,0,0,.4);margin-top:3px}
+.xb .co{font-size:20px;font-weight:700;color:#0f0f0f;margin-bottom:9px;letter-spacing:-.01em}
+.xb .sub{font-size:18px;font-weight:400;color:rgba(0,0,0,.4)}
+.xb p{font-size:14px;color:rgba(0,0,0,.54);line-height:1.65}
+
+/* ── SYSTEMS ────────────────────────────────────────── */
+.sg{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid rgba(0,0,0,.12);border-radius:14px;overflow:hidden;
+  max-width:800px;width:100%;margin-top:20px;
+  background:rgba(255,255,255,.5);backdrop-filter:blur(14px);
+}
+.si{padding:26px 28px;border-right:1px solid rgba(0,0,0,.1);border-bottom:1px solid rgba(0,0,0,.1);transition:background .2s;text-align:left}
+.si:nth-child(3n){border-right:none}
+.si:nth-last-child(-n+3){border-bottom:none}
+.si:hover{background:rgba(255,255,255,.75)}
+.si .sn-sm{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(0,0,0,.32);margin-bottom:8px}
+.si h3{font-size:15px;font-weight:700;color:#0f0f0f;margin-bottom:6px}
+.si p{font-size:13px;color:rgba(0,0,0,.5);line-height:1.55}
+
+/* ── TESTIMONIALS ───────────────────────────────────── */
+.tg{display:flex;gap:14px;max-width:940px;width:100%;margin:0 auto}
+.tc{flex:1;background:rgba(255,255,255,.7);backdrop-filter:blur(14px);border-radius:18px;padding:28px;border:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column}
+.tq{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;line-height:1.65;color:#0f0f0f;flex:1;margin-bottom:20px}
+.tw{display:flex;align-items:center;gap:11px}
+.tav{width:40px;height:40px;border-radius:50%;background:#0f0f0f;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.tnm{font-size:13.5px;font-weight:700;color:#0f0f0f}
+.ttt{font-size:11.5px;color:rgba(0,0,0,.44);margin-top:2px}
+
+/* ── CTA BLOCK ──────────────────────────────────────── */
+.cta-block{
+  max-width:700px;margin-top:30px;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(16px);
+  border-radius:22px;padding:38px 48px;border:1px solid rgba(0,0,0,.1);text-align:center;
+}
+.cta-block .display{font-size:clamp(26px,3vw,44px)}
+.cta-block .sub{margin:0;max-width:100%}
+
+/* ── CLOUD FLOAT ANIMATIONS ────────────────────────── */
+@keyframes cf1{0%,100%{transform:translateY(0px)}50%{transform:translateY(-14px)}}
+@keyframes cf2{0%,100%{transform:translateY(0px)}50%{transform:translateY(-9px)}}
+@keyframes cf3{0%,100%{transform:translateY(0px)}50%{transform:translateY(-18px)}}
+.ca0{animation:cf1 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca1{animation:cf2 10s 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca2{animation:cf3 7s 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca3{animation:cf1 9s 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca4{animation:cf2 11s 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca5{animation:cf3 8.5s 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca6{animation:cf1 7.5s 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca7{animation:cf2 9.5s 0.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca8{animation:cf3 10.5s 2.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca9{animation:cf1 8.8s 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* ── BIRD FLY ANIMATIONS ────────────────────────────── */
+@keyframes bfly{
+  0%,100%{transform:translateY(0px) rotate(0deg)}
+  20%{transform:translateY(-10px) rotate(2deg)}
+  60%{transform:translateY(-6px) rotate(-1deg)}
+}
+.bg1{animation:bfly 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bg2{animation:bfly 3.4s 0.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bg3{animation:bfly 2.8s 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bg4{animation:bfly 3.2s 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bg5{animation:bfly 3s 0.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bg6{animation:bfly 3.5s 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* ── EXPERIENCE PANEL OVERFLOW FIX ─────────────────── */
+.xp-panel{padding-top:88px!important;padding-bottom:44px!important}
+.xp-inner{
+  width:100%;max-width:780px;margin:0 auto;
+  overflow-y:auto;
+  max-height:calc(100vh - 132px);
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.xp-inner::-webkit-scrollbar{display:none}
+.xp-inner .display{font-size:clamp(32px,4vw,58px)}
+.xi{padding:14px 0!important}
+.xp-list{margin-top:12px!important}
+
+/* ── MOBILE ─────────────────────────────────────────── */
+@media(max-width:760px){
+  nav{padding:16px 22px}
+  .nls,.njoin{display:none}
+  .panel{padding:98px 26px 56px}
+  .sg{grid-template-columns:1fr 1fr}
+  .tg{flex-direction:column}
+  .xi{grid-template-columns:1fr;gap:10px}
+  .cta-block{padding:26px 22px}
+  .xp-panel{padding-left:26px;padding-right:26px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav>
+  <span class="logo" onclick="goTo(0)">VSP</span>
+  <div class="nls">
+    <span onclick="goTo(1)">Work</span>
+    <span onclick="goTo(3)">Experience</span>
+    <span onclick="goTo(4)">Systems</span>
+    <span onclick="goTo(5)">Contact</span>
+  </div>
+  <span class="njoin" onclick="goTo(5)">Get in touch</span>
+</nav>
+
+<div id="outer">
+
+<!-- ════════════════════════════════════════════════════
+     MAIN SCENE SVG  –  bridge, buildings, water, sun
+     ViewBox matches 6-panel × viewport (8640 × 900)
+     preserveAspectRatio="none" fills the container
+═══════════════════════════════════════════════════════ -->
+<div class="scene-wrap">
+<svg id="scene-svg" viewBox="0 0 8640 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+
+  <!-- WATER (dark navy bottom strip) -->
+  <rect x="0" y="752" width="8640" height="148" fill="#1B3656"/>
+  <rect x="0" y="752" width="8640" height="18"  fill="#274870"/>
+
+  <!-- ── BACKGROUND CITY BUILDINGS (panel 1–2 zone) ── -->
+  <!-- Panel 1 buildings x=860-1440 -->
+  <rect x="860"  y="584" width="44" height="168" fill="#7A90A4" opacity=".72"/>
+  <rect x="914"  y="560" width="52" height="192" fill="#6A8094" opacity=".72"/>
+  <rect x="976"  y="574" width="40" height="178" fill="#7A90A4" opacity=".68"/>
+  <rect x="1026" y="556" width="56" height="196" fill="#6A8094" opacity=".68"/>
+  <rect x="1092" y="576" width="42" height="176" fill="#7A90A4" opacity=".72"/>
+  <rect x="1144" y="562" width="50" height="190" fill="#6A8094" opacity=".70"/>
+  <rect x="1204" y="570" width="44" height="182" fill="#7A90A4" opacity=".68"/>
+  <rect x="1258" y="558" width="48" height="194" fill="#6A8094" opacity=".70"/>
+  <rect x="1316" y="574" width="40" height="178" fill="#7A90A4" opacity=".68"/>
+  <rect x="1366" y="560" width="54" height="192" fill="#6A8094" opacity=".70"/>
+  <!-- Window stripes on panel-1 buildings -->
+  <rect x="860"  y="600" width="44" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="860"  y="618" width="44" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="860"  y="636" width="44" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="914"  y="580" width="52" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="914"  y="598" width="52" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="914"  y="616" width="52" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="976"  y="594" width="40" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="976"  y="612" width="40" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="1026" y="576" width="56" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="1026" y="594" width="56" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="1026" y="612" width="56" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="1092" y="596" width="42" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="1092" y="614" width="42" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="1144" y="582" width="50" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="1144" y="600" width="50" height="3" fill="rgba(255,255,255,.18)"/>
+  <rect x="1144" y="618" width="50" height="3" fill="rgba(255,255,255,.18)"/>
+
+  <!-- Panel 2 buildings (right half) x=2100-2900 · visible in logo screenshot -->
+  <rect x="2100" y="564" width="44" height="188" fill="#7A90A4" opacity=".65"/>
+  <rect x="2154" y="546" width="54" height="206" fill="#6A8094" opacity=".65"/>
+  <rect x="2218" y="560" width="42" height="192" fill="#7A90A4" opacity=".62"/>
+  <rect x="2270" y="544" width="58" height="208" fill="#6A8094" opacity=".65"/>
+  <rect x="2338" y="558" width="46" height="194" fill="#7A90A4" opacity=".62"/>
+  <rect x="2394" y="548" width="52" height="204" fill="#6A8094" opacity=".65"/>
+  <rect x="2456" y="562" width="44" height="190" fill="#7A90A4" opacity=".62"/>
+  <rect x="2510" y="550" width="56" height="202" fill="#6A8094" opacity=".65"/>
+  <rect x="2576" y="568" width="40" height="184" fill="#7A90A4" opacity=".60"/>
+  <rect x="2626" y="542" width="62" height="210" fill="#6A8094" opacity=".65"/>
+  <rect x="2698" y="558" width="48" height="194" fill="#7A90A4" opacity=".62"/>
+  <rect x="2756" y="546" width="54" height="206" fill="#6A8094" opacity=".65"/>
+  <rect x="2820" y="562" width="44" height="190" fill="#7A90A4" opacity=".60"/>
+  <rect x="2874" y="550" width="52" height="202" fill="#6A8094" opacity=".62"/>
+  <!-- Window stripes panel-2 buildings -->
+  <rect x="2100" y="584" width="44" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2100" y="602" width="44" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2154" y="566" width="54" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2154" y="584" width="54" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2154" y="602" width="54" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2218" y="580" width="42" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2218" y="598" width="42" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2270" y="564" width="58" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2270" y="582" width="58" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2270" y="600" width="58" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2394" y="568" width="52" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2394" y="586" width="52" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2456" y="582" width="44" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2510" y="570" width="56" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2510" y="588" width="56" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2626" y="562" width="62" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2626" y="580" width="62" height="3" fill="rgba(255,255,255,.16)"/>
+  <rect x="2626" y="598" width="62" height="3" fill="rgba(255,255,255,.16)"/>
+
+  <!-- ── BRIDGE MAIN SUSPENSION CABLES ─────────────── -->
+  <!-- Left anchor → Tower 1 top (steep left side) -->
+  <line x1="0"    y1="750" x2="418"  y2="182" stroke="#C04030" stroke-width="10" stroke-linecap="round"/>
+  <!-- Tower 1 → Tower 2 (gentle catenary sag) -->
+  <path d="M418,182 Q1158,308 1896,272" stroke="#C04030" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- Tower 2 → right anchor -->
+  <line x1="1896" y1="272" x2="3000" y2="750" stroke="#C04030" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- ── BRIDGE DECK ─────────────────────────────── -->
+  <rect x="0"    y="556" width="3000" height="22" fill="#C04030"/>
+  <rect x="0"    y="578" width="3000" height="10" fill="#A03028"/>
+
+  <!-- ── BRIDGE HANGERS (JS-generated below) ──────── -->
+  <g id="hangers"></g>
+
+  <!-- ── TOWER 1 (main tower · left side of panel 1) ─ -->
+  <!-- Pier (base in water) -->
+  <rect x="394" y="742" width="50"  height="20"  fill="#A03028"/>
+  <!-- Left shaft -->
+  <rect x="394" y="174" width="20"  height="382" fill="#C04030"/>
+  <!-- Right shaft -->
+  <rect x="428" y="174" width="20"  height="382" fill="#C04030"/>
+  <!-- Connector between shafts -->
+  <rect x="414" y="174" width="14"  height="382" fill="#B03828"/>
+  <!-- Top cap -->
+  <rect x="386" y="166" width="76"  height="16"  fill="#D04838"/>
+  <!-- Horizontal cross-beams (dark accent) -->
+  <rect x="386" y="218" width="76"  height="12"  fill="#A03028"/>
+  <rect x="386" y="302" width="76"  height="12"  fill="#A03028"/>
+  <rect x="386" y="386" width="76"  height="12"  fill="#A03028"/>
+  <rect x="386" y="470" width="76"  height="12"  fill="#A03028"/>
+  <rect x="386" y="524" width="76"  height="12"  fill="#A03028"/>
+  <!-- Window openings between beams (slightly darker) -->
+  <rect x="406" y="230" width="36"  height="60"  fill="#B03028"/>
+  <rect x="406" y="314" width="36"  height="60"  fill="#B03028"/>
+  <rect x="406" y="398" width="36"  height="60"  fill="#B03028"/>
+  <rect x="406" y="482" width="36"  height="30"  fill="#B03028"/>
+
+  <!-- ── TOWER 2 (slightly smaller, mid-right of bridge) -->
+  <rect x="1882" y="742" width="44"  height="18"  fill="#A03028"/>
+  <rect x="1882" y="258" width="16"  height="298" fill="#C04030"/>
+  <rect x="1912" y="258" width="16"  height="298" fill="#C04030"/>
+  <rect x="1896" y="258" width="16"  height="298" fill="#B03828"/>
+  <rect x="1874" y="250" width="64"  height="14"  fill="#D04838"/>
+  <rect x="1876" y="296" width="60"  height="10"  fill="#A03028"/>
+  <rect x="1876" y="362" width="60"  height="10"  fill="#A03028"/>
+  <rect x="1876" y="428" width="60"  height="10"  fill="#A03028"/>
+  <rect x="1876" y="492" width="60"  height="10"  fill="#A03028"/>
+  <rect x="1876" y="530" width="60"  height="10"  fill="#A03028"/>
+  <rect x="1894" y="306" width="32"  height="44"  fill="#B03028"/>
+  <rect x="1894" y="372" width="32"  height="44"  fill="#B03028"/>
+  <rect x="1894" y="438" width="32"  height="44"  fill="#B03028"/>
+  <rect x="1894" y="502" width="32"  height="20"  fill="#B03028"/>
+
+  <!-- ── SUN ──────────────────────────────────────── -->
+  <circle cx="228" cy="355" r="52"  fill="#F5CB2C" opacity=".95"/>
+  <circle cx="228" cy="355" r="68"  fill="#F5CB2C" opacity=".20"/>
+
+  <!-- ── PIXEL ART BIRDS (hero panel, left mid-sky) ─ -->
+  <g class="bg1"><path d="M56  432 Q64  424 72  432" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  <g class="bg2"><path d="M80  448 Q87  441 94  448" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  <g class="bg3"><path d="M40  454 Q46  448 52  454" stroke="#fff" stroke-width="2"   fill="none" stroke-linecap="round"/></g>
+  <g class="bg4"><path d="M98  436 Q104 430 110 436" stroke="#fff" stroke-width="2"   fill="none" stroke-linecap="round"/></g>
+
+  <!-- ── PIXEL ART KAYAKER ─────────────────────────── -->
+  <ellipse cx="1352" cy="785" rx="30" ry="8"  fill="#E8A83C" opacity=".9"/>
+  <rect    x="1348"  y="772"  width="8"  height="13" fill="#C07828"/>
+  <rect    x="1348"  y="772"  width="8"  height="5"  fill="#D4886A"/>
+  <line    x1="1314" y1="776" x2="1390" y2="776" stroke="#8B5020" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="1314" cy="776" rx="9"  ry="4"  fill="#A06028"/>
+  <ellipse cx="1390" cy="776" rx="9"  ry="4"  fill="#A06028"/>
+
+</svg>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     CLOUDS LAYER  ·  pixel-art clouds + birds
+     This layer is translated by JS for parallax depth
+═══════════════════════════════════════════════════════ -->
+<div class="clouds-wrap" id="clouds-wrap">
+<svg viewBox="0 0 8640 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<defs>
+  <!-- Cloud shape A: 10-col × 6-row @ 15px each = 150×90 -->
+  <symbol id="cA" viewBox="0 0 150 90">
+    <rect x="45" y="0"  width="60" height="15" fill="#EFEEEB"/>
+    <rect x="15" y="15" width="120" height="15" fill="#EFEEEB"/>
+    <rect x="0"  y="30" width="150" height="15" fill="#EFEEEB"/>
+    <rect x="0"  y="45" width="150" height="15" fill="#EFEEEB"/>
+    <rect x="15" y="60" width="120" height="15" fill="#EFEEEB"/>
+    <rect x="30" y="75" width="90"  height="15" fill="#EFEEEB"/>
+  </symbol>
+  <!-- Cloud shape B: wider 12-col × 5-row @ 14px = 168×70 -->
+  <symbol id="cB" viewBox="0 0 168 70">
+    <rect x="28" y="0"  width="56"  height="14" fill="#F0EFEC"/>
+    <rect x="14" y="14" width="140" height="14" fill="#F0EFEC"/>
+    <rect x="0"  y="28" width="168" height="14" fill="#F0EFEC"/>
+    <rect x="0"  y="42" width="168" height="14" fill="#F0EFEC"/>
+    <rect x="14" y="56" width="140" height="14" fill="#F0EFEC"/>
+  </symbol>
+</defs>
+
+<!-- Panel 0 clouds -->
+<use class="ca0" href="#cA" x="320"  y="38"  width="210" height="126"/>
+<use class="ca1" href="#cB" x="1060" y="24"  width="252" height="105"/>
+
+<!-- Panel 1 clouds (logo panel area) -->
+<use class="ca2" href="#cA" x="1560" y="16"  width="270" height="162"/>
+<use class="ca3" href="#cB" x="2240" y="44"  width="210" height="87"/>
+
+<!-- Panel 2-5 clouds scattered -->
+<use class="ca4" href="#cA" x="3080" y="30"  width="240" height="144"/>
+<use class="ca5" href="#cB" x="3860" y="18"  width="226" height="94"/>
+<use class="ca6" href="#cA" x="4780" y="36"  width="224" height="134"/>
+<use class="ca7" href="#cB" x="5680" y="22"  width="240" height="100"/>
+<use class="ca8" href="#cA" x="6600" y="34"  width="210" height="126"/>
+<use class="ca9" href="#cB" x="7420" y="26"  width="226" height="94"/>
+
+<!-- Birds in cloud parallax layer (panel 2-3) · animated -->
+<g class="bg5"><path d="M2880 276 Q2892 266 2904 276" stroke="rgba(255,255,255,.68)" stroke-width="3"   fill="none" stroke-linecap="round"/></g>
+<g class="bg6"><path d="M2918 292 Q2928 283 2938 292" stroke="rgba(255,255,255,.62)" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g class="bg1"><path d="M2864 296 Q2872 289 2880 296" stroke="rgba(255,255,255,.58)" stroke-width="2"   fill="none" stroke-linecap="round"/></g>
+
+</svg>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     CONTENT PANELS
+═══════════════════════════════════════════════════════ -->
+<div id="track">
+
+  <!-- ── PANEL 0: HERO ──────────────────────────────── -->
+  <section class="panel" id="p0">
+    <h1 class="display">
+      I build what founders<br>don't have <em>time</em> to build.
+    </h1>
+    <p class="subhead">
+      From GTM execution and revenue pipelines to operating systems<br>
+      and executive dashboards, turning goals into measurable outcomes.
+    </p>
+    <div class="btns">
+      <span class="btn-dark" onclick="goTo(1)">View my work →</span>
+      <a href="mailto:reachingoutvijay@gmail.com" class="btn-ghost">Get in touch</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+        <path d="M4 8.5h9M9.5 5l3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── PANEL 1: PARTNER WALL ──────────────────────── -->
+  <section class="panel" id="p1">
+    <h2 class="display">
+      Working with the<br>world's best <em>founders</em>.
+    </h2>
+    <div class="pill-wrap">
+      <span class="pill">CollectEdge (Credfix)</span>
+      <span class="pill">Melody Mocktail</span>
+      <span class="pill">Nyeras Edu-Tech</span>
+      <span class="pill">Rentify</span>
+      <span class="pill">GITAM University</span>
+    </div>
+    <div class="pill-wrap" style="margin-top:10px">
+      <span class="pill" style="font-size:13px;padding:9px 18px;opacity:.7">Chief of Staff</span>
+      <span class="pill" style="font-size:13px;padding:9px 18px;opacity:.7">Program Coordinator</span>
+      <span class="pill" style="font-size:13px;padding:9px 18px;opacity:.7">Founder's Office</span>
+      <span class="pill" style="font-size:13px;padding:9px 18px;opacity:.7">Co-Founder</span>
+    </div>
+  </section>
+
+  <!-- ── PANEL 2: NUMBERS ───────────────────────────── -->
+  <section class="panel" id="p2">
+    <p class="ey">The Operator</p>
+    <h2 class="display">
+      2+ years building.<br>3 companies <em>operated</em>.
+    </h2>
+    <p class="subhead">
+      Chief of Staff, Founder's Office, and Co-Founder across<br>
+      early-stage and zero-to-one environments.
+    </p>
+    <div class="stat-row">
+      <div style="text-align:center">
+        <div class="sn">2+</div>
+        <div class="sl">Years building</div>
+      </div>
+      <div style="text-align:center">
+        <div class="sn">3</div>
+        <div class="sl">Companies operated</div>
+      </div>
+      <div style="text-align:center">
+        <div class="sn" style="font-size:clamp(22px,2.5vw,36px);font-style:italic;padding-top:8px">Zero → One</div>
+        <div class="sl">Revenue systems built</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PANEL 3: EXPERIENCE ────────────────────────── -->
+  <section class="panel xp-panel" id="p3">
+    <div class="xp-inner">
+      <p class="ey" style="text-align:left">Selected work</p>
+      <h2 class="display" style="margin-bottom:0">Where I've built <em>reality</em>.</h2>
+      <div class="xp-list">
+        <div class="xi">
+          <div class="xm">
+            <div class="rl">Chief of Staff</div>
+            <div class="dt">02/2026 · Present</div>
+            <div class="lc">Bengaluru, India</div>
+          </div>
+          <div class="xb">
+            <div class="co">CollectEdge <span class="sub">(Credfix)</span></div>
+            <p>B2B pipeline from zero. Full-cycle GTM. CRM systems and executive dashboards for real-time founder visibility into pipeline health and deal velocity.</p>
+          </div>
+        </div>
+        <div class="xi">
+          <div class="xm">
+            <div class="rl">Program Coordinator</div>
+            <div class="dt">03/2025 · 03/2026</div>
+            <div class="lc">Tampa, USA (Remote)</div>
+          </div>
+          <div class="xb">
+            <div class="co">Melody Mocktail</div>
+            <p>US + India operations across time zones, zero delivery loss. Live tracking systems and leadership dashboards for founder clarity at every level.</p>
+          </div>
+        </div>
+        <div class="xi">
+          <div class="xm">
+            <div class="rl">Founder's Office Ops &amp; PM</div>
+            <div class="dt">08/2023 · 03/2025</div>
+            <div class="lc">Bengaluru, India</div>
+          </div>
+          <div class="xb">
+            <div class="co">Nyeras Edu-Tech</div>
+            <p>Cross-functional ops: HR, finance, vendors. SOPs built from first principles. Full ownership across every function, zero hand-holding.</p>
+          </div>
+        </div>
+        <div class="xi">
+          <div class="xm">
+            <div class="rl">Co-Founder</div>
+            <div class="dt">2021 · 2023</div>
+            <div class="lc">Bengaluru, India</div>
+          </div>
+          <div class="xb">
+            <div class="co">Rentify <span class="sub">(Recommerce)</span></div>
+            <p>Built peer-to-peer rental marketplace from zero. Owned supply side and end-to-end customer experience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PANEL 4: SYSTEMS ───────────────────────────── -->
+  <section class="panel" id="p4">
+    <h2 class="display">Operations is a <em>product</em>.</h2>
+    <p class="subhead" style="margin-bottom:0">Every process should compound.</p>
+    <div class="sg">
+      <div class="si"><div class="sn-sm">01</div><h3>Founder Dashboards</h3><p>Real-time pipeline, velocity, and risk so founders decide with data, not instinct.</p></div>
+      <div class="si"><div class="sn-sm">02</div><h3>GTM Infrastructure</h3><p>Outreach and deal-progression that converts cold market into signed contracts.</p></div>
+      <div class="si"><div class="sn-sm">03</div><h3>Revenue Operations</h3><p>CRM and forecasting so revenue is predictable, not hopeful.</p></div>
+      <div class="si"><div class="sn-sm">04</div><h3>Executive Reporting</h3><p>Operating cadences that keep leadership informed without endless meetings.</p></div>
+      <div class="si"><div class="sn-sm">05</div><h3>SOP Architecture</h3><p>First-principles SOPs that make execution repeatable and scalable.</p></div>
+      <div class="si"><div class="sn-sm">06</div><h3>Cross-Functional Execution</h3><p>HR, finance, GTM, and vendors moving as one operating system.</p></div>
+    </div>
+  </section>
+
+  <!-- ── PANEL 5: CTA ──────────────────────────────── -->
+  <section class="panel" id="p5" style="justify-content:center;gap:14px">
+    <div class="cta-block">
+      <h2 class="display">Need someone who turns strategy into <em>execution</em>?</h2>
+      <p class="subhead">I help founders move faster by building systems, visibility, and momentum.</p>
+      <div class="btns">
+        <a href="mailto:reachingoutvijay@gmail.com?subject=Let's talk" class="btn-dark">Schedule a conversation →</a>
+      </div>
+      <p style="margin-top:14px;font-size:11.5px;color:rgba(0,0,0,.35)">reachingoutvijay@gmail.com · +91 98667 78103 · Bengaluru, India</p>
+    </div>
+  </section>
+
+</div><!-- /track -->
+</div><!-- /outer -->
+
+<script>
+/* ── GENERATE BRIDGE HANGERS ──────────────────────────
+   JS draws ~85 vertical columns from bridge deck to water.
+   Each column: 20px wide, 14px gap = 34px per unit
+   Spans x=0..3000, skipping the two tower zones.
+   Horizontal red stripes cross all columns at 5 intervals.
+──────────────────────────────────────────────────────── */
+(function(){
+  const g   = document.getElementById('hangers');
+  const ns  = 'http://www.w3.org/2000/svg';
+  const W   = 20,  GAP = 14, UNIT = W + GAP;
+  const Y0  = 588, YBOT = 750, H = YBOT - Y0;     // top of hangers, water level
+  const END = 3000;
+  const T1  = {x:384, w:84};   // tower 1 exclusion
+  const T2  = {x:1872, w:68};  // tower 2 exclusion
+
+  // draw columns
+  for(let x = 4; x < END; x += UNIT){
+    if(x < T1.x+T1.w && x+W > T1.x) continue;
+    if(x < T2.x+T2.w && x+W > T2.x) continue;
+    const r = document.createElementNS(ns,'rect');
+    r.setAttribute('x',x); r.setAttribute('y',Y0);
+    r.setAttribute('width',W); r.setAttribute('height',H);
+    r.setAttribute('fill','#CCA060');
+    g.appendChild(r);
+  }
+
+  // horizontal red stripes across all hangers
+  [Y0+22, Y0+48, Y0+78, Y0+112, Y0+150].forEach(sy=>{
+    const r = document.createElementNS(ns,'rect');
+    r.setAttribute('x',0); r.setAttribute('y',sy);
+    r.setAttribute('width',END); r.setAttribute('height',6);
+    r.setAttribute('fill','#C04030');
+    g.appendChild(r);
+  });
+})();
+
+/* ── HORIZONTAL PARALLAX SCROLL ───────────────────────
+   Clouds layer translates at +38% of scrollLeft so clouds
+   appear to drift slower than the foreground (depth/3D).
+──────────────────────────────────────────────────────── */
+const outer = document.getElementById('outer');
+const cw    = document.getElementById('clouds-wrap');
+let   raf   = null;
+
+outer.addEventListener('scroll', ()=>{
+  if(!raf){
+    raf = requestAnimationFrame(()=>{
+      cw.style.transform = `translateX(${outer.scrollLeft * 0.38}px)`;
+      raf = null;
+    });
+  }
+}, {passive:true});
+
+/* ── PANEL NAVIGATION ────────────────────────────────── */
+function goTo(n){
+  const panels = document.querySelectorAll('.panel');
+  if(n < 0 || n >= panels.length) return;
+  outer.scrollTo({left: n * window.innerWidth, behavior:'smooth'});
+}
+
+/* ── KEYBOARD ARROWS ────────────────────────────────── */
+document.addEventListener('keydown', e=>{
+  const vw = window.innerWidth;
+  if(e.key==='ArrowRight') outer.scrollBy({left:  vw, behavior:'smooth'});
+  if(e.key==='ArrowLeft')  outer.scrollBy({left: -vw, behavior:'smooth'});
+});
+
+/* ── TOUCH SWIPE ──────────────────────────────────────── */
+let tx = null;
+outer.addEventListener('touchstart', e=>{ tx = e.touches[0].clientX; },{passive:true});
+outer.addEventListener('touchend', e=>{
+  if(tx===null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  tx = null;
+  if(Math.abs(dx) > 48) outer.scrollBy({left: -dx*2, behavior:'smooth'});
+},{passive:true});
+
+/* ── SCROLL HINT FADE ────────────────────────────────── */
+outer.addEventListener('scroll', ()=>{
+  const sh = document.querySelector('.scroll-hint');
+  if(sh) sh.style.opacity = outer.scrollLeft < 60 ? '' : '0';
+},{passive:true});
+</script>
+</body>
+</html>
